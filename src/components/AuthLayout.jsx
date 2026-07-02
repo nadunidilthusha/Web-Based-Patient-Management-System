@@ -1,7 +1,7 @@
 import Logo from './Logo';
 import './AuthLayout.css';
 
-export default function AuthLayout({ title, subtitle, children }) {
+export default function AuthLayout({ title, subtitle, children, image }) {
   return (
     <div className="auth-page">
       <div className="auth-card">
@@ -14,6 +14,9 @@ export default function AuthLayout({ title, subtitle, children }) {
           </div>
         </div>
         <div className="auth-visual-side">
+          {image ? (
+            <img src={image} alt="" className="auth-visual-photo" />
+          ) : (
           <svg className="auth-visual-art" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid slice">
             <defs>
               <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
@@ -73,6 +76,7 @@ export default function AuthLayout({ title, subtitle, children }) {
               <circle cx="344" cy="242" r="5" fill="#4F86FF" />
             </g>
           </svg>
+          )}
         </div>
       </div>
     </div>

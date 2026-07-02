@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout';
 import { useAuth } from '../context/AuthContext';
+// Drop your image in src/assets and uncomment the next line to use a real photo:
+// import signupPhoto from '../assets/signup-photo.jpg';
 
 export default function SignUp() {
   const { signup } = useAuth();
@@ -29,7 +31,7 @@ export default function SignUp() {
   };
 
   return (
-    <AuthLayout title="Get Started Now">
+    <AuthLayout title="Get Started Now" /* image={signupPhoto} */>
       {error && <div className="auth-error">{error}</div>}
       <form onSubmit={onSubmit} noValidate>
         <div style={{ marginBottom: 14 }}>
