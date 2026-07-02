@@ -63,3 +63,23 @@
   font-weight: 600; color: var(--ink); background: #fff;
 }
 .chip.selected { border-color: var(--blue-600); background: var(--blue-100); color: var(--blue-600); }
+
+.booking-toast {
+  margin-top: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--green-bg);
+  border: 1px solid #A9E8C6;
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: #067647;
+}
+.booking-toast-icon {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.booking-toast strong { display: block; font-size: 14px; margin-bottom: 6px; }
+.booking-toast p { margin: 2px 0; font-size: 13px; color: #067647; }
+.booking-toast-close { background: none; border: none; color: #067647; font-size: 18px; line-height: 1; cursor: pointer; }
+
