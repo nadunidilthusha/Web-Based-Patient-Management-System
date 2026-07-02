@@ -1,0 +1,81 @@
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(360px, 480px) 1fr;
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: #fff;
+}
+
+.auth-form-inner { width: 100%; max-width: 360px; }
+
+.auth-eyebrow {
+  margin-top: 28px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-600);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.auth-title {
+  font-size: 28px;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.auth-visual-side {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 120% at 15% 10%, #16336B 0%, #0B1F3F 55%, #081733 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 48px;
+  color: #fff;
+}
+
+.auth-visual-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,134,255,.35), transparent 70%);
+  top: -140px;
+  right: -140px;
+}
+
+.auth-visual-content { position: relative; max-width: 460px; }
+.auth-visual-content h2 { font-size: 30px; line-height: 1.25; margin-bottom: 14px; }
+.auth-visual-content p { color: #C6D4F2; font-size: 15px; line-height: 1.6; margin: 0 0 32px; }
+
+.auth-stat-row { display: flex; gap: 28px; }
+.auth-stat { display: flex; flex-direction: column; }
+.auth-stat strong { font-family: var(--font-display); font-size: 22px; }
+.auth-stat span { font-size: 12px; color: #93A6D1; margin-top: 2px; }
+
+.auth-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 0; color: var(--gray-600); font-size: 13px;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--gray-300);
+}
+
+.auth-switch { margin-top: 22px; font-size: 14px; color: var(--gray-600); text-align: center; }
+.auth-switch a { color: var(--blue-600); font-weight: 600; }
+
+.auth-error {
+  background: #FEF3F2; border: 1px solid #FEE4E2; color: #B42318;
+  font-size: 13px; padding: 10px 12px; border-radius: 10px; margin-bottom: 16px;
+}
+
+@media (max-width: 860px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-visual-side { display: none; }
+}
