@@ -1,16 +1,44 @@
-# React + Vite
+# MediCare — React UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A patient/admin healthcare portal UI: Sign up, Log in, Patient Dashboard, Appointment
+Booking, Medical Records, Payments, and Admin Dashboard — all sharing one sidebar +
+topbar shell so the UI stays consistent across every page.
 
-Currently, two official plugins are available:
+## Role-based auto-forward
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+There's no backend here, so "role" is simulated: on Sign up or Log in, any email
+containing `admin` (e.g. `admin@medicare.com`) becomes an **admin** account and is
+sent to `/admin`. Any other email is a **patient** account and is sent to `/dashboard`.
+This logic lives in `src/context/AuthContext.jsx` and `src/App.jsx` (`Protected`
+component) — swap it for a real API call when you wire up a backend.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm run build
+```
+
+## Push to GitHub
+
+```bash
+git remote add origin https://github.com/<your-username>/medicare-ui.git
+git branch -M main
+git push -u origin main
+```
+
+## Structure
+
+```
+src/
+  components/       Logo, AuthLayout, DashboardLayout (sidebar + topbar shell)
+  context/          AuthContext (login/signup + role)
+  pages/            SignUp, Login, PatientDashboard, Appointments,
+                     MedicalRecords, Payments, AdminDashboard
+```
