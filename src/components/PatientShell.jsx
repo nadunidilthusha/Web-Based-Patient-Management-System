@@ -1,5 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import Logo from './Logo';
+import NotificationPanel from './NotificationPanel';
 import { useAuth } from '../context/AuthContext';
 import './PatientShell.css';
 
@@ -33,6 +35,7 @@ function Icon({ name }) {
 export default function PatientShell({ title, breadcrumb, children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [showNotif, setShowNotif] = useState(false);
 
   const onLogout = () => {
     logout();
@@ -83,8 +86,8 @@ export default function PatientShell({ title, breadcrumb, children }) {
             <h1 className="pshell-title">{title}</h1>
             {breadcrumb && <p className="pshell-breadcrumb">{breadcrumb}</p>}
           </div>
-          <div className="pshell-topbar-right">
-            <button className="pshell-icon-btn" aria-label="Notifications">
+          <div className="pshell-topbar-right" style={{ position: 'relative' }}>
+            <button className="pshell-icon-btn" aria-label="Notifications" onClick={() => setShowNotif((s) => !s)}>
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -93,6 +96,7 @@ export default function PatientShell({ title, breadcrumb, children }) {
               <div className="pshell-avatar">{initials}</div>
               <span>{user?.name || 'Patient'}</span>
             </div>
+            {showNotif && <NotificationPanel onClose={() => setShowNotif(false)} />}
           </div>
         </header>
 
