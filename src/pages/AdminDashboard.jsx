@@ -1,84 +1,172 @@
-import DashboardLayout from '../components/DashboardLayout';
+import {
+  LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
+  ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid,
+} from 'recharts';
+import AdminShell from '../components/AdminShell';
 import './pages.css';
 
-const stats = [
-  { label: 'Total patients', value: '4,286', trend: '+3.2%', dir: 'up', color: 'var(--blue-600)', bg: 'var(--blue-100)' },
-  { label: 'Appointments today', value: '58', trend: '+6', dir: 'up', color: '#7C3AED', bg: '#F1EBFF' },
-  { label: 'Revenue this month', value: '$182,940', trend: '+11.4%', dir: 'up', color: 'var(--green)', bg: 'var(--green-bg)' },
-  { label: 'Pending approvals', value: '9', trend: 'review needed', dir: 'down', color: '#B54708', bg: '#FFF6ED' },
+const topStats = [
+  { label: 'Total Patients', value: '2556', trend: '+4.2%' },
+  { label: 'Total Doctors', value: '145', trend: '+1.8%' },
+  { label: "Today's Appointments", value: '88', trend: '+12' },
+  { label: 'Total Nurses', value: '254', trend: '+2' },
+  { label: 'Revenue (Live)', value: 'Rs. 26,450', trend: '+9.1%' },
 ];
 
-const staff = [
-  { name: 'Dr. Naomi Reyes', dept: 'Cardiology', patients: 132, status: 'Active' },
-  { name: 'Dr. Elias Frank', dept: 'Dermatology', patients: 98, status: 'Active' },
-  { name: 'Dr. Priya Nair', dept: 'General', patients: 210, status: 'On leave' },
+const midStats = [
+  { label: 'Pending Payments', value: '45' },
+  { label: 'Pending Lab Reports', value: '25' },
+  { label: 'Total Nurses', value: '84' },
+];
+
+const recentPatients = [
+  { id: '#P021', name: 'Nadeesha Silva', appointment: 'Cardiology' },
+  { id: '#P022', name: 'Kasun Perera', appointment: 'Dermatology' },
+  { id: '#P023', name: 'Isuri Fernando', appointment: 'General' },
+  { id: '#P024', name: 'Ravindu Costa', appointment: 'Pediatrics' },
+];
+
+const todaysAppointments = [
+  { time: '9:00 AM', doctor: 'Dr Naveen Kumara', patient: 'Nadeesha Silva' },
+  { time: '10:30 AM', doctor: 'Dr Yapa De Silva', patient: 'Kasun Perera' },
+  { time: '1:00 PM', doctor: 'Dr Shashika', patient: 'Isuri Fernando' },
+  { time: '2:30 PM', doctor: 'Dr Kamal Perera', patient: 'Ravindu Costa' },
+];
+
+const recentPayments = [
+  { id: '#PAY441', patient: 'Nadeesha Silva', amount: 'Rs.5,000' },
+  { id: '#PAY442', patient: 'Kasun Perera', amount: 'Rs.3,200' },
+  { id: '#PAY443', patient: 'Isuri Fernando', amount: 'Rs.7,800' },
+  { id: '#PAY444', patient: 'Ravindu Costa', amount: 'Rs.2,150' },
+];
+
+const appointmentsOverview = [
+  { day: 'Mon', value: 42 }, { day: 'Tue', value: 58 }, { day: 'Wed', value: 39 },
+  { day: 'Thu', value: 71 }, { day: 'Fri', value: 88 }, { day: 'Sat', value: 54 }, { day: 'Sun', value: 30 },
+];
+
+const patientOverview = [
+  { month: 'Jan', value: 180 }, { month: 'Feb', value: 220 }, { month: 'Mar', value: 260 },
+  { month: 'Apr', value: 210 }, { month: 'May', value: 300 }, { month: 'Jun', value: 340 },
+];
+
+const revenueSplit = [
+  { name: 'Consultations', value: 54, color: '#2F6FED' },
+  { name: 'Lab Tests', value: 28, color: '#7C3AED' },
+  { name: 'Pharmacy', value: 18, color: '#12B76A' },
 ];
 
 export default function AdminDashboard() {
   return (
-    <DashboardLayout title="Admin Dashboard" subtitle="Dashboard Overview · Clinic performance at a glance.">
-      <div className="grid grid-stats">
-        {stats.map((s) => (
+    <AdminShell title="Dashboard Overview" subtitle="Welcome back, Admin User">
+      <div className="grid grid-stats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+        {topStats.map((s) => (
           <div className="card stat-card" key={s.label}>
-            <div className="stat-card-top">
-              <div className="stat-icon" style={{ background: s.bg, color: s.color }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M12 6v12M6 12h12" strokeLinecap="round" />
-                </svg>
-              </div>
-              <span className={`stat-trend ${s.dir}`}>{s.trend}</span>
+            <div className="stat-label" style={{ marginBottom: 6 }}>{s.label}</div>
+            <div className="stat-value" style={{ fontSize: 22 }}>{s.value}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6 }}>
+              <span className="stat-trend up">{s.trend}</span>
+              <a href="#view" className="link" style={{ fontSize: 11.5 }}>View Details</a>
             </div>
-            <div className="stat-value">{s.value}</div>
-            <div className="stat-label">{s.label}</div>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-2">
+      <div className="grid grid-3" style={{ marginBottom: 22 }}>
+        {midStats.map((s) => (
+          <div className="card stat-card" key={s.label} style={{ textAlign: 'center' }}>
+            <div className="stat-label" style={{ marginBottom: 6 }}>{s.label}</div>
+            <div className="stat-value" style={{ fontSize: 24, color: 'var(--blue-600)' }}>{s.value}</div>
+            <a href="#view" className="link" style={{ fontSize: 11.5 }}>View Details</a>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-3" style={{ marginBottom: 22 }}>
         <div className="card section-card">
-          <div className="section-header">
-            <h3>Department load</h3>
-            <a className="link" href="#report">Full report</a>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {[
-              { name: 'Cardiology', pct: 82 },
-              { name: 'Dermatology', pct: 58 },
-              { name: 'General', pct: 91 },
-              { name: 'Pediatrics', pct: 44 },
-            ].map((d) => (
-              <div key={d.name}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 6 }}>
-                  <span>{d.name}</span><span style={{ color: 'var(--gray-600)' }}>{d.pct}% capacity</span>
-                </div>
-                <div className="progress-track"><div className="progress-fill" style={{ width: `${d.pct}%` }} /></div>
-              </div>
-            ))}
-          </div>
+          <div className="section-header"><h3>Recent Patients</h3></div>
+          <table className="data-table">
+            <thead><tr><th>ID</th><th>Name</th><th>Appointment</th></tr></thead>
+            <tbody>
+              {recentPatients.map((p) => (
+                <tr key={p.id}><td>{p.id}</td><td>{p.name}</td><td>{p.appointment}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <div className="card section-card">
-          <div className="section-header"><h3>Care staff</h3></div>
+          <div className="section-header"><h3>Today's Appointments</h3></div>
           <table className="data-table">
-            <thead><tr><th>Doctor</th><th>Dept</th><th>Patients</th><th>Status</th></tr></thead>
+            <thead><tr><th>Time</th><th>Doctor</th><th>Patient</th></tr></thead>
             <tbody>
-              {staff.map((s) => (
-                <tr key={s.name}>
-                  <td>
-                    <div className="person-cell">
-                      <div className="person-avatar">{s.name.split(' ')[1][0]}</div>
-                      {s.name}
-                    </div>
-                  </td>
-                  <td>{s.dept}</td>
-                  <td>{s.patients}</td>
-                  <td><span className={`badge ${s.status === 'Active' ? 'badge-green' : 'badge-gray'}`}>{s.status}</span></td>
-                </tr>
+              {todaysAppointments.map((a) => (
+                <tr key={a.time}><td>{a.time}</td><td>{a.doctor}</td><td>{a.patient}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="card section-card">
+          <div className="section-header"><h3>Recent Payments</h3></div>
+          <table className="data-table">
+            <thead><tr><th>ID</th><th>Patient</th><th>Amount</th></tr></thead>
+            <tbody>
+              {recentPayments.map((p) => (
+                <tr key={p.id}><td>{p.id}</td><td>{p.patient}</td><td>{p.amount}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
-    </DashboardLayout>
+
+      <div className="grid grid-3">
+        <div className="card section-card">
+          <div className="section-header"><h3>Appointments Overview</h3></div>
+          <ResponsiveContainer width="100%" height={160}>
+            <LineChart data={appointmentsOverview}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#EEF1F6" />
+              <XAxis dataKey="day" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis hide />
+              <Tooltip />
+              <Line type="monotone" dataKey="value" stroke="#7C3AED" strokeWidth={2.5} dot={{ r: 3 }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card section-card">
+          <div className="section-header"><h3>Patient Overview</h3></div>
+          <ResponsiveContainer width="100%" height={160}>
+            <BarChart data={patientOverview}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#EEF1F6" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis hide />
+              <Tooltip />
+              <Bar dataKey="value" fill="#A9C3FF" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="card section-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div className="section-header" style={{ width: '100%' }}><h3>Revenue Split</h3></div>
+          <div style={{ position: 'relative', width: '100%', height: 160 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={revenueSplit} dataKey="value" innerRadius={45} outerRadius={68} paddingAngle={2}>
+                  {revenueSplit.map((r) => <Cell key={r.name} fill={r.color} />)}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+            <div style={{
+              position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              flexDirection: 'column',
+            }}>
+              <strong style={{ fontSize: 18 }}>154.02</strong>
+              <span style={{ fontSize: 10.5, color: 'var(--gray-600)' }}>Rs. thousand</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AdminShell>
   );
 }
