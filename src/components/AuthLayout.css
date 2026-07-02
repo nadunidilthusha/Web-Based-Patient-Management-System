@@ -1,73 +1,60 @@
-.auth-shell {
+.auth-page {
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EEF1F6;
+  padding: 32px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 880px;
+  min-height: 560px;
   display: grid;
-  grid-template-columns: minmax(360px, 480px) 1fr;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -20px rgba(16,24,40,.25);
 }
 
 .auth-form-side {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
-  background: #fff;
+  padding: 44px 48px;
 }
 
-.auth-form-inner { width: 100%; max-width: 360px; }
-
-.auth-eyebrow {
-  margin-top: 28px;
-  margin-bottom: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--blue-600);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
+.auth-form-inner { width: 100%; max-width: 340px; margin: 0 auto; }
 
 .auth-title {
-  font-size: 28px;
-  margin-bottom: 24px;
+  font-size: 24px;
+  margin: 26px 0 4px;
   line-height: 1.2;
+}
+
+.auth-subtitle {
+  font-size: 13.5px;
+  color: var(--gray-600);
+  margin: 0 0 22px;
 }
 
 .auth-visual-side {
   position: relative;
-  overflow: hidden;
-  background: radial-gradient(120% 120% at 15% 10%, #16336B 0%, #0B1F3F 55%, #081733 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 48px;
-  color: #fff;
+  background: #0A1830;
 }
 
-.auth-visual-glow {
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(79,134,255,.35), transparent 70%);
-  top: -140px;
-  right: -140px;
-}
-
-.auth-visual-content { position: relative; max-width: 460px; }
-.auth-visual-content h2 { font-size: 30px; line-height: 1.25; margin-bottom: 14px; }
-.auth-visual-content p { color: #C6D4F2; font-size: 15px; line-height: 1.6; margin: 0 0 32px; }
-
-.auth-stat-row { display: flex; gap: 28px; }
-.auth-stat { display: flex; flex-direction: column; }
-.auth-stat strong { font-family: var(--font-display); font-size: 22px; }
-.auth-stat span { font-size: 12px; color: #93A6D1; margin-top: 2px; }
+.auth-visual-art { width: 100%; height: 100%; display: block; }
 
 .auth-divider {
   display: flex; align-items: center; gap: 12px;
-  margin: 20px 0; color: var(--gray-600); font-size: 13px;
+  margin: 18px 0; color: var(--gray-600); font-size: 13px;
 }
 .auth-divider::before, .auth-divider::after {
   content: ''; flex: 1; height: 1px; background: var(--gray-300);
 }
 
-.auth-switch { margin-top: 22px; font-size: 14px; color: var(--gray-600); text-align: center; }
+.auth-switch { margin-top: 20px; font-size: 13.5px; color: var(--gray-600); text-align: center; }
 .auth-switch a { color: var(--blue-600); font-weight: 600; }
 
 .auth-error {
@@ -75,7 +62,35 @@
   font-size: 13px; padding: 10px 12px; border-radius: 10px; margin-bottom: 16px;
 }
 
-@media (max-width: 860px) {
-  .auth-shell { grid-template-columns: 1fr; }
+.auth-checkbox-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--gray-600); margin-bottom: 18px;
+}
+.auth-checkbox-row input { width: 15px; height: 15px; accent-color: var(--blue-600); }
+.auth-checkbox-row a { color: var(--blue-600); font-weight: 600; }
+
+.auth-row-between {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; font-size: 13px;
+}
+.auth-row-between a { color: var(--blue-600); font-weight: 600; }
+
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-dark:hover { background: #000; }
+
+.social-row { display: flex; gap: 12px; }
+.social-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--gray-300); border-radius: 10px; padding: 10px 12px;
+  background: #fff; font-size: 13px; font-weight: 600; color: var(--ink);
+}
+.social-btn:hover { background: var(--gray-100); }
+
+@media (max-width: 780px) {
+  .auth-card { grid-template-columns: 1fr; }
   .auth-visual-side { display: none; }
+  .auth-form-side { padding: 36px 24px; }
 }
