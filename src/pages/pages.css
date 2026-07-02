@@ -83,3 +83,37 @@
 .booking-toast p { margin: 2px 0; font-size: 13px; color: #067647; }
 .booking-toast-close { background: none; border: none; color: #067647; font-size: 18px; line-height: 1; cursor: pointer; }
 
+.record-tabs { display: flex; gap: 4px; border-bottom: 1px solid #EEF1F6; margin-bottom: 20px; flex-wrap: wrap; }
+.record-tab {
+  background: none; border: none; padding: 10px 16px; font-size: 13.5px; font-weight: 600;
+  color: var(--gray-600); border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.record-tab:hover { color: var(--ink); }
+.record-tab.active { color: var(--blue-600); border-bottom-color: var(--blue-600); }
+
+.record-tab-body { display: flex; flex-direction: column; gap: 14px; }
+.record-row { display: grid; grid-template-columns: 180px 1fr; gap: 12px; font-size: 13.5px; }
+.record-row-label { color: var(--gray-600); font-weight: 600; }
+.record-row-value { color: var(--ink); }
+@media (max-width: 640px) { .record-row { grid-template-columns: 1fr; } }
+
+.payment-method {
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid var(--gray-300); border-radius: 10px; padding: 12px 14px;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.payment-method.selected { border-color: var(--blue-600); background: var(--blue-100); }
+.payment-method input { width: 16px; height: 16px; accent-color: var(--blue-600); }
+
+.payment-success {
+  padding: 22px; background: var(--green-bg); border: 1px solid #A9E8C6;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: #067647;
+}
+.payment-success-icon {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--green);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+}
+.payment-success strong { font-size: 15px; }
+.payment-success p { margin: 2px 0; font-size: 13px; }
+
+
