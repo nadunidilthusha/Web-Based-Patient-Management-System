@@ -89,3 +89,68 @@ textarea.input-field { resize: vertical; font-family: inherit; }
 }
 .pd-success strong { color: #067647; font-size: 13.5px; }
 .pd-success p { margin: 4px 0 0; font-size: 12.5px; color: #067647; }
+
+/* Medical Record Details page */
+.mr-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid #EEF1F6; margin-bottom: 16px; }
+.mr-patient { display: flex; align-items: center; gap: 14px; }
+.mr-patient > div { display: flex; flex-direction: column; gap: 2px; }
+.mr-patient strong { font-size: 16px; }
+.mr-patient span { font-size: 12.5px; color: var(--gray-600); }
+.mr-contact { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--gray-600); }
+
+.mr-tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.mr-tab {
+  padding: 9px 16px; border-radius: 8px; border: 1px solid var(--gray-300);
+  background: #fff; font-size: 13px; font-weight: 600; color: var(--gray-600);
+}
+.mr-tab.active { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
+
+.mr-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; }
+@media (max-width: 1000px) { .mr-grid { grid-template-columns: 1fr; } }
+.mr-inner-card { border: 1px solid #EEF1F6; box-shadow: none; padding: 18px; }
+.mr-inner-card h4 { font-size: 14px; margin-bottom: 14px; }
+
+.mr-timeline { position: relative; padding-left: 6px; }
+.mr-timeline-item { display: flex; gap: 14px; padding-bottom: 22px; position: relative; }
+.mr-timeline-item:not(:last-child)::before {
+  content: ''; position: absolute; left: 5px; top: 16px; bottom: -6px; width: 2px; background: #E3E8F3;
+}
+.mr-timeline-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--blue-600); flex-shrink: 0; margin-top: 3px; z-index: 1; }
+.mr-timeline-content { display: flex; flex-direction: column; gap: 1px; }
+.mr-timeline-date { font-size: 11px; color: var(--gray-600); font-weight: 600; }
+.mr-timeline-content strong { font-size: 13.5px; }
+.mr-timeline-content span { font-size: 12px; color: var(--gray-600); }
+.mr-timeline-detail { font-style: italic; }
+
+.mr-lab-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mr-lab-list li { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #F3F4F8; }
+.mr-lab-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.mr-lab-list li div { display: flex; flex-direction: column; }
+.mr-lab-list li strong { font-size: 13px; }
+.mr-lab-list li span { font-size: 11.5px; color: var(--gray-600); }
+.mr-lab-list li a { font-size: 12.5px; font-weight: 700; color: var(--blue-600); }
+
+/* Payment page */
+.pay-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; align-items: start; }
+@media (max-width: 1000px) { .pay-grid { grid-template-columns: 1fr; } }
+
+.pay-invoice-row { display: flex; justify-content: space-between; font-size: 13px; padding: 7px 0; color: var(--gray-600); }
+.pay-invoice-row strong { color: var(--ink); font-weight: 600; }
+.pay-invoice-divider { height: 1px; background: #EEF1F6; margin: 6px 0; }
+.pay-total span, .pay-total strong { font-size: 15px; color: var(--ink); }
+.pay-total strong { color: var(--blue-600); }
+
+.pay-methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+.pay-method {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 8px; border-radius: 10px; border: 1px solid var(--gray-300);
+  background: #fff; font-size: 11.5px; font-weight: 600; color: var(--gray-600); text-align: center;
+}
+.pay-method.selected { border-color: var(--blue-600); background: var(--blue-100); color: var(--blue-600); }
+.pay-method-icon { font-size: 20px; }
+
+.pay-btn { background: var(--green); color: #fff; margin-top: 4px; }
+.pay-btn:hover { background: #0E9C5C; }
+
+.pay-history-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 12.5px; color: var(--gray-600); }
+.pay-history-actions { display: flex; gap: 8px; }

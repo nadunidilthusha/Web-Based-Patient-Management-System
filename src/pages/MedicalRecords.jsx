@@ -1,97 +1,109 @@
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import PatientShell from '../components/PatientShell';
-import './pages.css';
+import './patient.css';
 
-const tabs = ['Overview', 'Diagnosis', 'Prescription', 'Lab Results', 'Doctor Notes'];
+const tabs = ['Overview', 'Visits', 'Lab Reports', 'Prescriptions', 'Documents'];
 
-const tabContent = {
-  Overview: [
-    { label: 'Visit Reason', value: 'Chest pain and discomfort' },
-    { label: 'Doctor', value: 'Dr.Yapa Perera (Cardiologist)' },
-    { label: 'Visit Date & Time', value: '27 June 2026, 10:30 AM' },
-    { label: 'Vitals', value: 'BP: 130/80 mmHg   Pulse:72 bpm   Temp: 98.6°F   Sp02: 98%' },
-    { label: 'Medical History', value: 'No significant medical history' },
-    { label: 'Allergies', value: 'None' },
-  ],
-  Diagnosis: [
-    { label: 'Primary Diagnosis', value: 'Stable angina pectoris' },
-    { label: 'Secondary Diagnosis', value: 'Mild hypertension' },
-    { label: 'Notes', value: 'Symptoms consistent with reduced coronary flow; recommend stress test.' },
-  ],
-  Prescription: [
-    { label: 'Atorvastatin', value: '20mg · once daily · 30 days' },
-    { label: 'Aspirin', value: '75mg · once daily · 30 days' },
-    { label: 'Metoprolol', value: '25mg · twice daily · 14 days' },
-  ],
-  'Lab Results': [
-    { label: 'Cholesterol (LDL)', value: '138 mg/dL' },
-    { label: 'Cholesterol (HDL)', value: '46 mg/dL' },
-    { label: 'Troponin', value: 'Negative' },
-    { label: 'ECG', value: 'Normal sinus rhythm' },
-  ],
-  'Doctor Notes': [
-    { label: 'Follow-up', value: 'Review in 2 weeks with stress test results.' },
-    { label: 'Lifestyle', value: 'Reduce sodium intake, moderate daily exercise recommended.' },
-  ],
-};
+const history = [
+  { date: '01 May 2026', title: 'Consultation', sub: 'Dr. Sarah Smith · Cardiology', detail: 'Chest Pain and discomfort' },
+  { date: '24 Apr 2026', title: 'Lab Test', sub: 'Blood Test - CBC', detail: 'Normal' },
+  { date: '15 Apr 2026', title: 'Consultation', sub: 'Dr. Emily Davis · General Physician', detail: 'Routine checkup' },
+  { date: '10 Apr 2026', title: 'Prescription', sub: 'Atorvastatin 10mg', detail: 'once daily at night' },
+];
+
+const medicine = [
+  { name: 'Atorvastatin', dosage: '10mg once daily', duration: '15 Days', status: 'Confirmed' },
+  { name: 'Metformin', dosage: '500mg once/day', duration: '30 Days', status: 'Pending' },
+  { name: 'Aspirin', dosage: '75mg once daily', duration: '60 Days', status: 'Confirmed' },
+];
+
+const labReports = [
+  { name: 'CBT Test', date: '01 May 2026' },
+  { name: 'Lipid Profile', date: '24 Apr 2026' },
+  { name: 'Blood Sugar', date: '16 Apr 2026' },
+];
 
 export default function MedicalRecords() {
-  const { user } = useAuth();
   const [tab, setTab] = useState('Overview');
 
   return (
-    <PatientShell title="Medical Record Details" breadcrumb="Dashboard  ›  Medical Records  ›  Record Details">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginBottom: 18 }}>
-        <button className="btn btn-primary" type="button">Download PDF</button>
-        <button className="btn btn-ghost" type="button">Print</button>
+    <PatientShell>
+      <div className="pd-page-head">
+        <h1>Medical Record Details...</h1>
+        <p className="pd-breadcrumb">Dashboard &gt; Medical Records &gt; Record Details</p>
       </div>
 
-      <div className="card section-card" style={{ marginBottom: 20 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-          <div className="person-avatar" style={{ width: 56, height: 56, fontSize: 18 }}>
-            {(user?.name || 'CN').split(' ').map((p) => p[0]).slice(0, 2).join('')}
-          </div>
-          <div style={{ flex: '1 1 160px' }}>
-            <strong style={{ fontSize: 15 }}>{user?.name || 'Chamindu Nimesh'}</strong>
-            <div style={{ fontSize: 12.5, color: 'var(--gray-600)' }}>Male, 24 y/o</div>
-          </div>
-          <div style={{ flex: '1 1 100px' }}>
-            <div style={{ fontSize: 11.5, color: 'var(--gray-600)' }}>Blood Group</div>
-            <strong style={{ fontSize: 14 }}>AB+</strong>
-          </div>
-          <div style={{ flex: '1 1 140px' }}>
-            <div style={{ fontSize: 11.5, color: 'var(--gray-600)' }}>Phone</div>
-            <strong style={{ fontSize: 14 }}>+94 763 456 789</strong>
-          </div>
-          <div style={{ flex: '1 1 140px' }}>
-            <div style={{ fontSize: 11.5, color: 'var(--gray-600)' }}>Date of Record</div>
-            <strong style={{ fontSize: 14 }}>27 June 2026</strong>
-          </div>
-        </div>
-      </div>
-
-      <div className="card section-card">
-        <div className="record-tabs">
-          {tabs.map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={'record-tab' + (tab === t ? ' active' : '')}
-              onClick={() => setTab(t)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-
-        <div className="record-tab-body">
-          {tabContent[tab].map((row) => (
-            <div className="record-row" key={row.label}>
-              <span className="record-row-label">{row.label}</span>
-              <span className="record-row-value">{row.value}</span>
+      <div className="pd-card">
+        <div className="mr-header">
+          <div className="mr-patient">
+            <div className="pd-greeting-avatar">JD</div>
+            <div>
+              <strong>Jone Doe</strong>
+              <span>Male, 35 Years</span>
+              <span>Blood Group: O+</span>
             </div>
+          </div>
+          <div className="mr-contact">
+            <span>Phone: 076123456</span>
+            <span>Allergies: Penicillin</span>
+            <span>Email: jonedoe@gmail.com</span>
+            <span>Emergency Contact: +076123456</span>
+          </div>
+        </div>
+
+        <div className="mr-tabs">
+          {tabs.map((t) => (
+            <button key={t} className={`mr-tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>{t}</button>
           ))}
+        </div>
+
+        <div className="mr-grid">
+          <div className="pd-card mr-inner-card">
+            <h4>Medical History</h4>
+            <div className="mr-timeline">
+              {history.map((h, i) => (
+                <div className="mr-timeline-item" key={i}>
+                  <div className="mr-timeline-dot" />
+                  <div className="mr-timeline-content">
+                    <span className="mr-timeline-date">{h.date}</span>
+                    <strong>{h.title}</strong>
+                    <span>{h.sub}</span>
+                    <span className="mr-timeline-detail">{h.detail}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="pd-card mr-inner-card" style={{ marginBottom: 16 }}>
+              <div className="pd-card-head"><h4>Current Medicine</h4><a href="#all" className="pd-link">View All</a></div>
+              <table className="pd-table">
+                <thead><tr><th>Medicine</th><th>Dosage</th><th>Duration</th><th>Status</th></tr></thead>
+                <tbody>
+                  {medicine.map((m) => (
+                    <tr key={m.name}>
+                      <td>{m.name}</td><td>{m.dosage}</td><td>{m.duration}</td>
+                      <td><span className={`pd-badge ${m.status === 'Confirmed' ? 'green' : 'amber'}`}>{m.status}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="pd-card mr-inner-card">
+              <h4>Test Lab Reports</h4>
+              <ul className="mr-lab-list">
+                {labReports.map((r) => (
+                  <li key={r.name}>
+                    <div><strong>{r.name}</strong><span>{r.date}</span></div>
+                    <a href="#view">View</a>
+                  </li>
+                ))}
+              </ul>
+              <a href="#all" className="pd-link">View All Reports</a>
+            </div>
+          </div>
         </div>
       </div>
     </PatientShell>
