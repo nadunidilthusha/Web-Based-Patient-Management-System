@@ -8,6 +8,7 @@ import MedicalRecords from './pages/MedicalRecords';
 import Payments from './pages/Payments';
 import AdminDashboard from './pages/AdminDashboard';
 import PatientShell from './components/PatientShell';
+import AdminShell from './components/AdminShell';
 
 function ComingSoon({ title }) {
   return (
@@ -17,6 +18,17 @@ function ComingSoon({ title }) {
         <p className="pd-breadcrumb">This page isn't part of the current build yet.</p>
       </div>
     </PatientShell>
+  );
+}
+
+function AdminComingSoon({ title }) {
+  return (
+    <AdminShell>
+      <div className="pd-page-head">
+        <h1>{title}</h1>
+        <p className="pd-breadcrumb">This page isn't part of the current build yet.</p>
+      </div>
+    </AdminShell>
   );
 }
 
@@ -44,6 +56,10 @@ function AppRoutes() {
 
       <Route path="/dashboard" element={<Protected role="patient"><PatientDashboard /></Protected>} />
       <Route path="/admin" element={<Protected role="admin"><AdminDashboard /></Protected>} />
+      <Route path="/admin/patients" element={<Protected role="admin"><AdminComingSoon title="Patients" /></Protected>} />
+      <Route path="/admin/doctors" element={<Protected role="admin"><AdminComingSoon title="Doctors" /></Protected>} />
+      <Route path="/admin/lab-reports" element={<Protected role="admin"><AdminComingSoon title="Lab Reports" /></Protected>} />
+      <Route path="/admin/users" element={<Protected role="admin"><AdminComingSoon title="Users" /></Protected>} />
 
       {/* Shared across both roles */}
       <Route path="/appointments" element={<Protected><Appointments /></Protected>} />

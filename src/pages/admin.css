@@ -1,0 +1,44 @@
+.ad-hero {
+  background: linear-gradient(120deg, #F3F7FF 0%, #E4EDFF 100%);
+  border-radius: 18px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 210px;
+}
+.ad-hero-text { padding: 22px 26px; flex: 1; }
+.ad-hero-text > p { font-size: 13.5px; color: #0B1F3F; font-weight: 600; margin: 0 0 14px; max-width: 320px; }
+.ad-hero-features { display: flex; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+.ad-hero-features > div {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 10.5px; color: var(--gray-600); font-weight: 600; width: 62px; text-align: center;
+}
+.ad-hero-features span { font-size: 18px; background: #fff; border-radius: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
+
+.ad-hero-cta {
+  display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 12px;
+  padding: 10px 14px; box-shadow: var(--shadow); max-width: 340px;
+}
+.ad-hero-cta-icon { font-size: 18px; background: var(--blue-100); width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.ad-hero-cta-text { display: flex; flex-direction: column; flex: 1; }
+.ad-hero-cta-text strong { font-size: 12.5px; }
+.ad-hero-cta-text span { font-size: 11px; color: var(--gray-600); }
+.ad-hero-cta button { padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+
+.ad-hero-art { width: 300px; flex-shrink: 0; }
+
+.ad-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .ad-stats { grid-template-columns: repeat(2, 1fr); } .ad-hero { flex-direction: column; } .ad-hero-art { width: 100%; height: 160px; } }
+
+.ad-stat-row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 10px; }
+.ad-stat-value { font-family: var(--font-display); font-size: 22px; }
+.ad-stat-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.ad-stat-icon.blue { background: var(--blue-100); }
+.ad-stat-icon.green { background: var(--green-bg); }
+.ad-stat-icon.amber { background: #FFF6ED; }
+.ad-stat-icon.gold { background: #FEF7E0; }
+
+.ad-legend { display: flex; gap: 16px; margin-top: 8px; font-size: 11.5px; color: var(--gray-600); }
+.ad-legend span { display: flex; align-items: center; gap: 6px; }
+.ad-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
