@@ -7,6 +7,18 @@ import Appointments from './pages/Appointments';
 import MedicalRecords from './pages/MedicalRecords';
 import Payments from './pages/Payments';
 import AdminDashboard from './pages/AdminDashboard';
+import PatientShell from './components/PatientShell';
+
+function ComingSoon({ title }) {
+  return (
+    <PatientShell>
+      <div className="pd-page-head">
+        <h1>{title}</h1>
+        <p className="pd-breadcrumb">This page isn't part of the current build yet.</p>
+      </div>
+    </PatientShell>
+  );
+}
 
 // Guards a route so only a logged-in user of the right role can see it.
 // Anyone else is auto-forwarded: signed-out users go to /login, and a
@@ -37,6 +49,8 @@ function AppRoutes() {
       <Route path="/appointments" element={<Protected><Appointments /></Protected>} />
       <Route path="/records" element={<Protected><MedicalRecords /></Protected>} />
       <Route path="/payments" element={<Protected><Payments /></Protected>} />
+      <Route path="/messages" element={<Protected><ComingSoon title="Messages" /></Protected>} />
+      <Route path="/settings" element={<Protected><ComingSoon title="Settings" /></Protected>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
