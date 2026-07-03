@@ -54,6 +54,7 @@ export default function DashboardLayout({ title, subtitle, children }) {
     <div className="shell">
       <aside className="sidebar">
         <div className="sidebar-brand"><Logo light /></div>
+        <img src="/path/to/logo.png" alt="MediCare+" width={32} height={32} />
         <nav className="sidebar-nav">
           {nav.map((item) => (
             <NavLink
