@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthHeroLayout from '../components/AuthHeroLayout';
+import SocialAuthButtons from '../components/SocialAuthButtons';
 import { useAuth } from '../context/AuthContext';
 
 // To use your own images:
@@ -70,6 +71,7 @@ export default function SignUp() {
 
         <button className="btn btn-primary btn-block" type="submit">Create Account</button>
       </form>
+      <SocialAuthButtons label="or sign up with" />
       <p className="auth-switch">Already using MediCare+? <Link to="/login">Sign In</Link></p>
     </AuthHeroLayout>
   );

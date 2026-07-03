@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthHeroLayout from '../components/AuthHeroLayout';
+import SocialAuthButtons from '../components/SocialAuthButtons';
 import { useAuth } from '../context/AuthContext';
 
 // To use your own images:
@@ -62,11 +63,7 @@ export default function Login() {
 
         <button className="btn btn-primary btn-block" type="submit">Login</button>
       </form>
-      <div className="auth-divider">or sign in with</div>
-      <div className="social-row">
-        <button className="social-btn" type="button">Google</button>
-        <button className="social-btn" type="button">Microsoft</button>
-      </div>
+      <SocialAuthButtons label="or sign in with" />
       <p className="auth-switch">Don't have an account? <Link to="/signup">Register here</Link></p>
     </AuthHeroLayout>
   );
