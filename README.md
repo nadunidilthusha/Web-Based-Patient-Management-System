@@ -1,16 +1,39 @@
-# MediCare — React UI
+# MediCare+ — React Healthcare Portal UI
 
-A patient/admin healthcare portal UI: Sign up, Log in, Patient Dashboard, Appointment
-Booking, Medical Records, Payments, and Admin Dashboard — all sharing one sidebar +
-topbar shell so the UI stays consistent across every page.
+A full patient/admin healthcare portal built with React, React Router, and Recharts.
 
-## Role-based auto-forward
+## Pages
 
-There's no backend here, so "role" is simulated: on Sign up or Log in, any email
-containing `admin` (e.g. `admin@medicare.com`) becomes an **admin** account and is
-sent to `/admin`. Any other email is a **patient** account and is sent to `/dashboard`.
-This logic lives in `src/context/AuthContext.jsx` and `src/App.jsx` (`Protected`
-component) — swap it for a real API call when you wire up a backend.
+**Auth**
+- Sign up (`/signup`) — name, contact number, email, password, terms checkbox
+- Log in (`/login`) — email, password, remember me
+
+**Patient** (light sidebar shell — Dashboard, Appointments, Medical Records, Payments, Messages, Settings)
+- Patient Dashboard (`/dashboard`) — hero banner, stat cards, recent records, health summary, recent appointments, recent prescriptions
+- Book Appointment (`/appointments`) — doctor/department/date/time picker, reason, file upload, confirmation
+- Medical Record Details (`/records`) — patient info, tabs, medical history timeline, current medicine, lab reports
+- Online Payment (`/payments`) — invoice summary, payment method selector, card form, payment history
+
+**Admin** (light sidebar shell — Dashboard, Patients, Doctors, Lab Reports, Users, Appointments, Payments, Messages, Settings)
+- Admin Dashboard (`/admin`) — hero banner, stat cards, Appointments/Revenue charts, recent appointments & registrations
+
+## Authentication & role-based routing
+
+There's no backend, so "role" is simulated in `src/context/AuthContext.jsx`: any email
+containing `admin` (e.g. `admin@medicare.com`) becomes an **admin** account, everything
+else is a **patient** account.
+
+- Logging in or signing up auto-forwards: admin → `/admin`, patient → `/dashboard`.
+- `Protected` (in `src/App.jsx`) guards every route — signed-out users are sent to
+  `/login`, and a patient hitting an admin-only route (or vice versa) is bounced to
+  their own dashboard instead of an error page.
+- Shared pages (Appointments, Medical Records, Payments, Messages, Settings) render
+  inside whichever sidebar matches the logged-in user's role, via `AppShell`
+  (`src/components/AppShell.jsx`), so an admin browsing Payments still sees the admin
+  navigation, and a patient sees the patient navigation.
+
+Swap the logic in `AuthContext` for a real API call when you wire up a backend — the
+routing/guarding in `App.jsx` doesn't need to change.
 
 ## Run locally
 
@@ -37,8 +60,18 @@ git push -u origin main
 
 ```
 src/
-  components/       Logo, AuthLayout, DashboardLayout (sidebar + topbar shell)
-  context/          AuthContext (login/signup + role)
-  pages/            SignUp, Login, PatientDashboard, Appointments,
-                     MedicalRecords, Payments, AdminDashboard
+  components/
+    Logo.jsx            Brand mark
+    AuthLayout.jsx       Split-card layout for Sign up / Log in
+    PatientShell.jsx     Light sidebar + topbar shell (patient nav)
+    AdminShell.jsx       Light sidebar + topbar shell (admin nav)
+    AppShell.jsx         Picks PatientShell or AdminShell based on role
+  context/
+    AuthContext.jsx      login/signup + role
+  pages/
+    SignUp.jsx, Login.jsx
+    PatientDashboard.jsx, Appointments.jsx, MedicalRecords.jsx, Payments.jsx
+    AdminDashboard.jsx
+    patient.css, admin.css, pages.css   Shared page styling
+  App.jsx                Routes + Protected route guard
 ```

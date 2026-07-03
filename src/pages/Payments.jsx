@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import PatientShell from '../components/PatientShell';
+import AppShell from '../components/AppShell';
 import './patient.css';
 
 const methods = [
@@ -26,7 +26,7 @@ export default function Payments() {
   };
 
   return (
-    <PatientShell>
+    <AppShell>
       <div className="pd-page-head">
         <h1>Online Payment</h1>
         <p className="pd-breadcrumb">Dashboard &gt; Payment &gt; Online Payment</p>
@@ -118,6 +118,6 @@ export default function Payments() {
           </div>
         </div>
       </div>
-    </PatientShell>
+    </AppShell>
   );
 }

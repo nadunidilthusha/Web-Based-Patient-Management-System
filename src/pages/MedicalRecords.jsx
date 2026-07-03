@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import PatientShell from '../components/PatientShell';
+import AppShell from '../components/AppShell';
 import './patient.css';
 
 const tabs = ['Overview', 'Visits', 'Lab Reports', 'Prescriptions', 'Documents'];
@@ -27,7 +27,7 @@ export default function MedicalRecords() {
   const [tab, setTab] = useState('Overview');
 
   return (
-    <PatientShell>
+    <AppShell>
       <div className="pd-page-head">
         <h1>Medical Record Details...</h1>
         <p className="pd-breadcrumb">Dashboard &gt; Medical Records &gt; Record Details</p>
@@ -106,6 +106,6 @@ export default function MedicalRecords() {
           </div>
         </div>
       </div>
-    </PatientShell>
+    </AppShell>
   );
 }

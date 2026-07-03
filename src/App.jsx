@@ -9,15 +9,16 @@ import Payments from './pages/Payments';
 import AdminDashboard from './pages/AdminDashboard';
 import PatientShell from './components/PatientShell';
 import AdminShell from './components/AdminShell';
+import AppShell from './components/AppShell';
 
 function ComingSoon({ title }) {
   return (
-    <PatientShell>
+    <AppShell>
       <div className="pd-page-head">
         <h1>{title}</h1>
         <p className="pd-breadcrumb">This page isn't part of the current build yet.</p>
       </div>
-    </PatientShell>
+    </AppShell>
   );
 }
 

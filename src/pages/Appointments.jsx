@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import PatientShell from '../components/PatientShell';
+import AppShell from '../components/AppShell';
 import './patient.css';
 
 const doctors = ['Dr. Sarah Smith', 'Dr. Michael Brown', 'Dr. Emily Davis', 'Dr. Nadeem Kamani'];
@@ -29,7 +29,7 @@ export default function Appointments() {
   };
 
   return (
-    <PatientShell>
+    <AppShell>
       <div className="pd-page-head">
         <h1>Book Appointment</h1>
         <p className="pd-breadcrumb">Dashboard &gt; Appointments &gt; Book Appointment</p>
@@ -102,6 +102,6 @@ export default function Appointments() {
           </div>
         )}
       </div>
-    </PatientShell>
+    </AppShell>
   );
 }
